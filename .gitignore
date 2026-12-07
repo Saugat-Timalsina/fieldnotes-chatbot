@@ -1,0 +1,22 @@
+# Python and local environments
+.venv/
+venv/
+.pycache/
+__pycache__/
+*.py[cod]
+
+# Model downloads and local settings
+.hf-cache/
+.cache/
+.env
+.env.*
+.DS_Store
+
+# Saved conversations and temporary files
+sessions*.json
+*-chats.json
+*.tmp
+
+# Generated browser checks and recordings
+demo/
+node_modules/

@@ -1,0 +1,52 @@
+Checked December 7, 2026
+
+Environment
+  macOS, Apple Silicon
+  Python 3.9.6
+  Transformers 4.57.6
+  PyTorch 2.8.0
+  Qwen/Qwen3-0.6B, thinking disabled
+  CPU and Apple MPS inference both exercised
+
+Core checks: 15 passed
+  Conversation and system prompt retention
+  Token accounting with role-format overhead
+  Compaction, transcript retention, and useful-history guard
+  Output-space reservation and automatic compaction
+  Oversized input rejection
+  Failed-generation rollback
+  Session isolation, switching, reset, save, and reload
+  Invalid configuration and saved-data rejection
+
+Real-model checks
+  Token counts matched actual chat-template input tensor lengths.
+  A 256-token context with a 40-token output reserve triggered automatic
+  compaction without exceeding the prompt-plus-output budget.
+  CLI streaming, /context, /compact, /new, /sessions, /reset, /save, /quit
+  were exercised with real replies.
+
+Browser checks: passed
+  Real chat replies
+  Context inspection and compaction: 287 -> 135 tokens (53% reduction)
+  Correct recall of Saugat and Python after compaction in this walkthrough
+  Full display transcript retained after compaction
+  Separate sessions and restoration after page reload
+  Draft recovery after a failed request
+  Oversized request rejection
+  Rejection of requests without the local page token
+  Desktop: 1440 x 900
+  Phone: 390 x 844, no horizontal overflow
+  Phone session menu, context panel, and multiline input
+  No JavaScript page errors in the browser checks
+
+Video
+  41.48 seconds, H.264 MP4, 1440 x 900, 25 fps
+  Actual app recording with real model replies; no substituted responses
+  Anyone-with-link viewing enabled on Google Drive
+  Signed-out playback verified
+
+Limits
+  Compaction selects excerpts and can omit details.
+  The small model can give incorrect or incomplete answers.
+  Browser tabs share one active session; the app is intended for one local user.
+  Tests ran on macOS. Windows and Linux were not tested here.

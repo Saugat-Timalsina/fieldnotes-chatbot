@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Fieldnotes · Local chat</title>
+  <style>
+    :root{--paper:#f8f8f5;--white:#fff;--ink:#202b27;--muted:#67736d;--line:#e2e7e1;--green:#28634b;--soft:#eaf1e9;--sidebar:#172822;--radius:16px}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:wait;opacity:.48}button:focus-visible,textarea:focus-visible{outline:3px solid #88b09a;outline-offset:3px}button{transition:background .15s,opacity .15s}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.app{display:grid;grid-template-columns:242px minmax(0,1fr);height:100dvh;overflow:hidden}
+    .sidebar{background:var(--sidebar);color:#e9eee9;padding:28px 16px 20px;display:flex;flex-direction:column;min-width:0}.brand{display:flex;align-items:center;gap:11px;padding:0 13px 30px;font-size:20px;letter-spacing:-.65px;font-weight:600}.brand-mark{width:29px;height:31px;border:1.5px solid #b2ccbb;border-radius:7px;display:grid;place-items:center}.brand-mark svg{width:18px;height:18px}.new-chat{display:flex;gap:10px;align-items:center;width:100%;background:#2b4036;color:#f5f8f4;border:1px solid #496052;border-radius:10px;padding:11px 14px;text-align:left;font-weight:500}.new-chat:hover{background:#364d40}.section-label{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#a0b2a7;margin:30px 13px 12px;font-weight:600}.chat-list{overflow-y:auto;flex:1;margin-right:-6px;padding-right:6px}.chat-item{display:block;width:100%;text-align:left;border:0;color:#bdcbc2;background:transparent;padding:11px 13px;margin:0 0 4px;border-radius:9px;overflow:hidden}.chat-item:hover{background:#22382d}.chat-item.active{color:#fff;background:#2a4034}.chat-name{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:13px}.chat-meta{font-size:11px;color:#a8bbaf;margin-top:3px;display:block}.sidebar-bottom{padding:18px 13px 0;border-top:1px solid #34473b;font-size:11px;color:#a5b7aa}.local-dot{display:inline-block;background:#a7c49e;width:6px;height:6px;border-radius:50%;margin-right:7px}.sidebar-bottom p{margin:6px 0 0;color:#b7c7bc;font-size:12px}
+    .workspace{display:flex;flex-direction:column;min-width:0;min-height:0}.topbar{height:82px;padding:0 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px;background:#fafaf7;flex-shrink:0}.topbar h1{font-size:15px;font-weight:550;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:460px}.eyebrow{font-size:10px;letter-spacing:1.3px;color:var(--muted);text-transform:uppercase;margin-bottom:3px}.top-actions{display:flex;gap:8px;align-items:center}.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);border-radius:8px;background:var(--white);padding:8px 12px;color:var(--ink);font-size:12px}.button:hover{background:#eff2ed}.button.primary{color:#fff;background:var(--green);border-color:var(--green);padding:11px 14px;font-weight:550}.button.primary:hover{background:#1e513c}.icon-button{width:35px;height:35px;padding:8px}.mobile-only{display:none}.body-grid{display:grid;grid-template-columns:minmax(0,1fr) 278px;flex:1;min-height:0}.conversation{display:flex;flex-direction:column;min-width:0;min-height:0}.scroll-area{overflow-y:auto;flex:1;min-height:0;scroll-behavior:smooth}.messages{max-width:800px;margin:0 auto;padding:34px 44px 12px}.welcome{max-width:640px;margin:10vh auto 30px;padding:0 36px}.welcome-icon{width:47px;height:47px;background:#e7eee4;border:1px solid #d7e2d2;color:var(--green);border-radius:14px;display:grid;place-items:center;margin-bottom:25px}.welcome-icon svg{height:23px;width:23px}.welcome .kicker{font-size:11px;letter-spacing:1.5px;color:var(--green);font-weight:600;text-transform:uppercase}.welcome h2{font-size:clamp(27px,3vw,37px);line-height:1.2;font-weight:500;letter-spacing:-1.4px;margin:12px 0 16px}.welcome p{font-size:14px;color:var(--muted);max-width:400px;margin:0 0 28px}.suggestions{display:flex;gap:8px;flex-wrap:wrap}.suggestion{font-size:12px;color:#46584c;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px}.suggestion:hover{background:var(--soft);border-color:#bed0be}.message{margin:0 0 28px}.message-label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;margin:0 0 9px;font-weight:550}.avatar{width:23px;height:23px;display:grid;place-items:center;border-radius:6px;background:#e4ece0;color:var(--green);font-size:11px}.message.user .avatar{background:#e7e9e4;color:#59685c}.message-content{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.8;margin-left:31px}.message.user .message-content{background:#ecefe8;border:1px solid #e3e7dd;padding:12px 17px;border-radius:2px 12px 12px 12px;display:table;max-width:calc(100% - 31px)}.pending{color:var(--muted)}.pending span{display:inline-block;animation:pulse 1.2s infinite}.pending span:nth-child(2){animation-delay:.2s}.pending span:nth-child(3){animation-delay:.4s}@keyframes pulse{50%{opacity:.2}}
+    .composer-area{padding:15px 34px 18px;max-width:832px;width:100%;align-self:center;flex-shrink:0}.composer{border:1px solid #cbd6c9;border-radius:14px;background:#fff;box-shadow:0 4px 15px #1f3e2910;display:flex;align-items:flex-end;gap:10px;padding:14px}.composer:focus-within{border-color:#87a38b;box-shadow:0 0 0 3px #3f704510}.composer textarea{background:none;border:0;outline:none!important;resize:none;width:100%;max-height:150px;min-height:48px;color:var(--ink);font-size:14px;line-height:1.6;padding:2px}.composer textarea::placeholder{color:#7b887d}.send{display:grid;place-items:center;background:var(--green);color:white;border:0;border-radius:9px;width:35px;height:35px;flex-shrink:0}.send:hover{background:#1e513c}.composer-footer{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--muted);margin:9px 3px 0}.notice{border:1px solid #c9d9c4;background:#eef4ea;color:#35563d;border-radius:9px;padding:11px 13px;margin:0 31px 25px;font-size:12px}.error{background:#fff0ec;border-color:#e6c6bb;color:#8c3c2d}.context-panel{border-left:1px solid var(--line);padding:29px 22px;background:#f3f5ef;overflow-y:auto}.panel-heading{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;margin-bottom:25px}.live-label{font-size:10px;color:var(--green);font-weight:400}.live-label .local-dot{width:5px;height:5px;background:#648660;margin-right:4px}.context-number{font-size:37px;letter-spacing:-1.6px;font-weight:450;line-height:1.2;font-variant-numeric:tabular-nums}.context-number small{font-size:12px;letter-spacing:0;color:var(--muted)}.meter{height:6px;border-radius:8px;background:#dce4d7;margin:18px 0 11px;overflow:hidden}.meter-fill{height:100%;background:#5a8257;min-width:2px;transition:width .4s}.meter-fill.high{background:#b47b35}.meter-caption{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}.stats{margin:25px 0 27px;display:grid;gap:11px;font-size:11px}.stat{display:flex;justify-content:space-between;gap:10px;color:var(--muted)}.stat strong{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}.divider{border-top:1px solid #dce3d7;margin:24px 0}.context-panel h3{font-size:12px;font-weight:600;margin:0 0 9px}.context-panel p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 0 17px}.compact-button{width:100%}.compaction-result{margin-top:14px;font-size:11px;color:var(--green);padding:11px;border:1px solid #ceddc7;background:#eaf1e5;border-radius:8px}.compaction-result strong{display:block;font-size:14px;margin-bottom:3px}.text-button{border:0;background:none;padding:0;color:var(--green);font-size:11px;text-decoration:underline;text-underline-offset:3px}.token-note{margin-top:24px!important;font-size:10px!important}.response-time{font-size:10px;margin-top:15px;color:var(--muted)}.banner{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#263d30;color:#fff;border-radius:10px;box-shadow:0 4px 20px #17282220;z-index:30;max-width:min(90vw,600px);font-size:12px}.banner.error{background:#8c3c2d;color:white}.hidden{display:none!important}dialog{border:1px solid var(--line);border-radius:16px;padding:26px;max-width:min(760px,90vw);max-height:80vh;color:var(--ink);box-shadow:0 20px 90px #10241735}dialog::backdrop{background:#17282260;backdrop-filter:blur(3px)}dialog h2{font-size:18px;font-weight:550;margin:0 0 14px}dialog pre{background:#f3f5ef;padding:18px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 ui-monospace,SFMono-Regular,monospace;max-height:50vh;overflow:auto}dialog .dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:19px}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.menu-overlay{display:none}
+    .message-content pre{white-space:pre;overflow-x:auto;background:#eef1ea;border:1px solid #dfe5d9;border-radius:9px;padding:14px 16px;margin:13px 0;font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}.message-content code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;background:#e9eee3;border-radius:4px;padding:2px 4px}.message-content pre code{background:none;padding:0;font-size:inherit}.message-content strong{font-weight:600}
+    @media(min-width:1600px){.body-grid{grid-template-columns:minmax(0,1fr) 310px}.context-panel{padding:32px}}
+    @media(max-width:1100px){.app{grid-template-columns:210px minmax(0,1fr)}.body-grid{grid-template-columns:minmax(0,1fr) 242px}.context-panel{padding:25px 18px}.messages{padding:28px}.composer-area{padding:12px 24px 16px}.topbar{padding:0 24px}.brand{font-size:18px}}
+    @media(max-width:900px){.body-grid{grid-template-columns:minmax(0,1fr)}.context-panel{display:none}.context-panel.open{display:block;position:fixed;right:0;top:82px;bottom:0;width:278px;z-index:15;box-shadow:-10px 0 40px #17282215}.topbar h1{max-width:260px}.context-toggle{display:inline-flex}.welcome{margin-top:8vh}}
+    @media(max-width:600px){.app{grid-template-columns:1fr}.sidebar{display:none}.sidebar.open{display:flex;position:fixed;inset:0 auto 0 0;width:260px;z-index:25;box-shadow:15px 0 60px #17282240}.mobile-only{display:inline-flex}.topbar{height:70px;padding:0 16px;gap:10px}.topbar h1{max-width:160px;font-size:13px}.eyebrow{font-size:9px}.context-panel.open{top:70px}.messages{padding:24px 18px}.welcome{padding:0 27px;margin-top:8vh}.welcome h2{font-size:30px}.composer-area{padding:10px 14px 14px}.composer-footer .keyboard-hint{display:none}.message-content{font-size:13px}.menu-overlay.open{display:block;position:fixed;inset:0;z-index:24;background:#17282260}.brand{padding-bottom:24px}.top-actions{gap:5px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><symbol id="leaf" viewBox="0 0 24 24"><path d="M6 18c-5-8 2-14 14-14 0 12-6 18-14 14Z"/><path d="m4 21 11-12M8 16v-5m4 1h5"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol><symbol id="compact" viewBox="0 0 24 24"><path d="M4 4v5h5M20 20v-5h-5M4 9l5-5m11 11-5 5M14 4h6v6M4 14v6h6"/></symbol><symbol id="chart" viewBox="0 0 24 24"><path d="M5 19V9m7 10V5m7 14v-7"/></symbol><symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol></svg>
+<div id="menuOverlay" class="menu-overlay"></div>
+<div class="app">
+  <aside id="sidebar" class="sidebar" aria-label="Chat sessions">
+    <div class="brand"><span class="brand-mark"><svg><use href="#leaf"/></svg></span>Fieldnotes</div>
+    <button id="newChat" class="new-chat"><svg><use href="#plus"/></svg>New chat</button>
+    <div class="section-label">Your conversations</div>
+    <nav id="chatList" class="chat-list" aria-label="Conversations"></nav>
+    <div class="sidebar-bottom"><span class="local-dot"></span>On this computer<p>Separate chats. Shared model.</p></div>
+  </aside>
+  <main class="workspace">
+    <header class="topbar">
+      <button id="menuButton" class="button icon-button mobile-only" aria-label="Open conversations"><svg><use href="#menu"/></svg></button>
+      <div style="min-width:0;flex:1"><div class="eyebrow">Local chat</div><h1 id="chatTitle">New chat</h1></div>
+      <div class="top-actions">
+        <button id="contextToggle" class="button context-toggle" aria-controls="contextPanel" aria-expanded="true"><svg><use href="#chart"/></svg><span id="headerTokens">Context</span></button>
+        <button id="resetChat" class="button icon-button" aria-label="Clear current chat" title="Clear current chat"><svg><use href="#reset"/></svg></button>
+      </div>
+    </header>
+    <div class="body-grid">
+      <section class="conversation" aria-label="Chat">
+        <div id="scrollArea" class="scroll-area">
+          <div id="welcome" class="welcome">
+            <div class="welcome-icon"><svg><use href="#leaf"/></svg></div>
+            <div class="kicker">A fresh page</div>
+            <h2>What are we working on?</h2>
+            <p>Ask a question, work through an idea, or pick up where you left off.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="Explain how a chatbot remembers a conversation in three sentences.">How does chat memory work?</button>
+              <button class="suggestion" data-prompt="Help me plan a short study session for my Python class.">Plan a study session</button>
+            </div>
+          </div>
+          <div id="messages" class="messages" role="log" aria-label="Conversation" aria-live="polite"></div>
+        </div>
+        <div class="composer-area">
+          <form id="chatForm" class="composer">
+            <label class="sr-only" for="messageInput">Message</label>
+            <textarea id="messageInput" rows="2" maxlength="50000" placeholder="Message your assistant…" autocomplete="off"></textarea>
+            <button id="sendButton" class="send" type="submit" aria-label="Send message"><svg><use href="#arrow"/></svg></button>
+          </form>
+          <div class="composer-footer"><span id="modelLabel">Loading model details…</span><span class="keyboard-hint">Enter to send · Shift + Enter for a new line</span></div>
+        </div>
+      </section>
+      <aside id="contextPanel" class="context-panel" aria-label="Context details">
+        <div class="panel-heading">Conversation context <span class="live-label"><span class="local-dot"></span>Live</span></div>
+        <div class="context-number"><span id="tokenCount">—</span> <small>tokens</small></div>
+        <div id="meter" class="meter" role="progressbar" aria-label="Context used" aria-valuemin="0" aria-valuemax="4096" aria-valuenow="0"><div id="meterFill" class="meter-fill"></div></div>
+        <div class="meter-caption"><span id="percentUsed">0% used</span><span id="contextLimit">4,096 total</span></div>
+        <div class="stats">
+          <div class="stat"><span>Space for next message</span><strong id="available">—</strong></div>
+          <div class="stat"><span>Reserved for reply</span><strong id="reserved">—</strong></div>
+          <div class="stat"><span>Messages in context</span><strong id="messageCount">—</strong></div>
+          <div class="stat"><span>Full conversation</span><strong id="turnCount">0 turns</strong></div>
+        </div>
+        <button id="inspectContext" class="text-button">View what the model sees</button>
+        <div class="divider"></div>
+        <h3>Make some room</h3>
+        <p>Shorten older messages into selected excerpts. The latest exchange stays when it fits; your full chat stays saved.</p>
+        <button id="compactButton" class="button primary compact-button"><svg><use href="#compact"/></svg>Compact context</button>
+        <div id="compactionResult" class="compaction-result hidden" role="status"></div>
+        <p class="token-note">Counts include the system prompt and message formatting. Compaction may leave out older details.</p>
+        <div id="responseTime" class="response-time"></div>
+      </aside>
+    </div>
+  </main>
+</div>
+<div id="banner" class="banner hidden" role="status" aria-live="polite"></div>
+<dialog id="contextDialog" aria-labelledby="contextDialogTitle"><h2 id="contextDialogTitle">What the model sees</h2><p>Only these messages go into the next reply. The full transcript is kept separately.</p><pre id="contextPreview"></pre><div class="dialog-actions"><button id="closeContext" class="button">Close</button></div></dialog>
+<dialog id="resetDialog" aria-labelledby="resetDialogTitle"><h2 id="resetDialogTitle">Clear this chat?</h2><p>This removes the messages and context from the current conversation.</p><div class="dialog-actions"><button id="cancelReset" class="button">Keep chat</button><button id="confirmReset" class="button primary">Clear chat</button></div></dialog>
+<script>
+  const TOKEN = '__API_TOKEN__';
+  const $ = id => document.getElementById(id);
+  const fmt = n => n.toLocaleString();
+  let state = null, busy = false, bannerTimer;
+  async function api(path, body) {
+    const response = await fetch('/api/' + path, {method: body === undefined ? 'GET' : 'POST', headers: {'Content-Type':'application/json', 'X-Chat-Token':TOKEN}, body: body === undefined ? undefined : JSON.stringify(body)});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Something went wrong. Try again.');
+    return data;
+  }
+  function notify(message, error=false) {
+    clearTimeout(bannerTimer); $('banner').textContent=message;
+    $('banner').className='banner'+(error?' error':'');
+    bannerTimer=setTimeout(()=>$('banner').classList.add('hidden'),error?10000:6500);
+  }
+  function setBusy(value) {
+    busy=value;
+    document.querySelectorAll('button').forEach(button=>button.disabled=value);
+    $('messageInput').disabled=value;
+    $('chatForm').setAttribute('aria-busy',String(value));
+  }
+  function closeSidebar() { $('sidebar').classList.remove('open'); $('menuOverlay').classList.remove('open'); }
+  function renderInline(text) {
+    const fragment=document.createDocumentFragment();
+    const pattern=/\*\*([^*]+)\*\*|`([^`]+)`/g;let match,last=0;
+    while((match=pattern.exec(text))!==null){
+      fragment.append(document.createTextNode(text.slice(last,match.index)));
+      const el=document.createElement(match[1]===undefined?'code':'strong');
+      el.textContent=match[1]===undefined?match[2]:match[1];fragment.append(el);last=pattern.lastIndex;
+    }
+    fragment.append(document.createTextNode(text.slice(last)));return fragment;
+  }
+  function renderReply(text,container) {
+    // Build DOM nodes directly: model-generated HTML is always plain text.
+    const pattern=/```[^\n`]*\n([\s\S]*?)(?:```|$)/g;let match,last=0;
+    while((match=pattern.exec(text))!==null){
+      container.append(renderInline(text.slice(last,match.index)));
+      const pre=document.createElement('pre'),code=document.createElement('code');
+      code.textContent=match[1].replace(/\n$/,'');pre.append(code);container.append(pre);last=pattern.lastIndex;
+    }
+    container.append(renderInline(text.slice(last)));
+  }
+  function messageNode(role, content, pending=false) {
+    const el=document.createElement('article');el.className='message '+role;
+    const label=document.createElement('div');label.className='message-label';
+    const avatar=document.createElement('span');avatar.className='avatar';avatar.textContent=role==='user'?'Y':'F';
+    label.append(avatar,document.createTextNode(role==='user'?'You':'Fieldnotes'));
+    const text=document.createElement('div');text.className='message-content'+(pending?' pending':'');
+    if(pending) {text.setAttribute('aria-label','Writing a reply'); for(let i=0;i<3;i++){const dot=document.createElement('span');dot.textContent='· ';text.append(dot);}}
+    else if(role==='assistant')renderReply(content,text);
+    else text.textContent=content;
+    el.append(label,text);return el;
+  }
+  function scrollDown() {requestAnimationFrame(()=>$('scrollArea').scrollTop=$('scrollArea').scrollHeight);}
+  function render(next) {
+    state=next; const c=state.context;
+    $('chatTitle').textContent=state.sessions.find(s=>s.id===state.active_id).name;
+    $('chatList').replaceChildren();
+    for(const session of state.sessions.slice().reverse()) {
+      const button=document.createElement('button');button.className='chat-item'+(session.id===state.active_id?' active':'');
+      button.setAttribute('aria-current',session.id===state.active_id?'true':'false');
+      const title=document.createElement('span');title.className='chat-name';title.textContent=session.name;
+      const meta=document.createElement('span');meta.className='chat-meta';meta.textContent=session.turns+' '+(session.turns===1?'turn':'turns');
+      button.append(title,meta);button.onclick=()=>mutate('switch',{id:session.id},true);$('chatList').append(button);
+    }
+    $('messages').replaceChildren(...state.transcript.map(m=>messageNode(m.role,m.content)));
+    $('welcome').classList.toggle('hidden',state.transcript.length>0);
+    $('tokenCount').textContent=fmt(c.tokens);$('headerTokens').textContent=fmt(c.tokens)+' tokens';
+    const percent=c.tokens/c.limit*100;
+    $('meterFill').style.width=Math.min(100,percent)+'%';$('meterFill').classList.toggle('high',c.tokens>c.prompt_budget*.8);
+    $('meter').setAttribute('aria-valuemax',String(c.limit));$('meter').setAttribute('aria-valuenow',String(c.tokens));
+    $('percentUsed').textContent=percent.toFixed(1)+'% used';$('contextLimit').textContent=fmt(c.limit)+' total';
+    $('available').textContent=fmt(c.available)+' tokens';$('reserved').textContent=fmt(c.output_reserve)+' tokens';
+    $('messageCount').textContent=fmt(c.messages);$('turnCount').textContent=fmt(c.transcript_messages/2)+' turns';
+    $('modelLabel').textContent=state.model.split('/').pop()+' · '+state.device.toUpperCase();
+    $('compactionResult').classList.toggle('hidden',!c.last_compaction);
+    if(c.last_compaction) {const r=c.last_compaction;const strong=document.createElement('strong');strong.textContent=fmt(r.before)+' → '+fmt(r.after)+' tokens';$('compactionResult').replaceChildren(strong,document.createTextNode(r.percent+'% smaller · '+fmt(r.saved)+' tokens freed'));}
+    const last=c.last_generation;$('responseTime').textContent=last?'Last reply · '+last.reply_tokens+' tokens in '+last.seconds+'s':'';
+    $('contextPreview').textContent=JSON.stringify(state.messages,null,2);
+    scrollDown();
+  }
+  async function mutate(path,body={},clearDraft=false) {
+    if(busy)return;setBusy(true);
+    try {const data=await api(path,body);render(data.state);if(clearDraft)$('messageInput').value='';
+      if(path==='compact') {const r=data.result;notify(r.changed?'Context shortened: '+fmt(r.before)+' → '+fmt(r.after)+' tokens.':r.reason);}
+      if(data.warning)notify(data.warning,true);closeSidebar();
+    } catch(error){notify(error.message,true);}
+    finally{setBusy(false);$('messageInput').focus();}
+  }
+  $('chatForm').onsubmit=async event=>{
+    event.preventDefault();const text=$('messageInput').value.trim();if(!text||busy)return;
+    if(!state){notify('Reload the page to reconnect to your chat.',true);return;}
+    setBusy(true);$('messageInput').value='';$('messageInput').style.height='auto';
+    $('welcome').classList.add('hidden');$('messages').append(messageNode('user',text),messageNode('assistant','',true));scrollDown();
+    try{const data=await api('chat',{message:text});render(data.state);if(data.result.auto_compaction?.changed)notify('Older context was shortened to make room for this reply.');if(data.warning)notify(data.warning,true);}
+    catch(error){render(state);$('messageInput').value=text;notify(error.message,true);}
+    finally{setBusy(false);$('messageInput').focus();}
+  };
+  $('messageInput').onkeydown=event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();$('chatForm').requestSubmit();}};
+  $('messageInput').oninput=()=>{$('messageInput').style.height='auto';$('messageInput').style.height=Math.min(150,$('messageInput').scrollHeight)+'px';};
+  $('newChat').onclick=()=>mutate('new',{},true);
+  $('compactButton').onclick=()=>mutate('compact');
+  $('inspectContext').onclick=()=>$('contextDialog').showModal();$('closeContext').onclick=()=>$('contextDialog').close();
+  $('resetChat').onclick=()=>$('resetDialog').showModal();$('cancelReset').onclick=()=>$('resetDialog').close();
+  $('confirmReset').onclick=()=>{$('resetDialog').close();mutate('reset',{},true);};
+  $('contextToggle').onclick=()=>{const open=$('contextPanel').classList.toggle('open');$('contextToggle').setAttribute('aria-expanded',String(open||innerWidth>900));};
+  $('menuButton').onclick=()=>{$('sidebar').classList.add('open');$('menuOverlay').classList.add('open');};$('menuOverlay').onclick=closeSidebar;
+  document.querySelectorAll('[data-prompt]').forEach(button=>button.onclick=()=>{$('messageInput').value=button.dataset.prompt;$('messageInput').focus();});
+  setBusy(true);api('state').then(render).catch(error=>notify('Could not load this chat. '+error.message,true)).finally(()=>{setBusy(false);$('messageInput').focus();});
+</script>
+</body>
+</html>
